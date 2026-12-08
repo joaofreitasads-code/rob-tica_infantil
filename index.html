@@ -551,6 +551,8 @@ function toggleFaq(btn){
   var CHECKOUT_BASIC='https://appdigitalhub.com.br/c/6DECD3B6';
   var CHECKOUT_UPSELL='https://appdigitalhub.com.br/c/0D7E9883';
   var CHECKOUT_COMPLETO='https://appdigitalhub.com.br/c/8C81EAF8';
+  // checkout pelos botões: registra o InitiateCheckout e leva UTMs + ID do visitante (rastreamento das vendas na Meta)
+  function goCheckout(url){try{if(window.tp){window.tp.track('InitiateCheckout');url=window.tp.decorate(url);}}catch(e){}window.location.href=url;}
   function eur(n){return 'R$'+n.toFixed(2).replace('.',',');}
   function cartTotal(){var t=MAIN_EUR;document.querySelectorAll('.bump.on').forEach(function(b){t+=parseFloat(b.getAttribute('data-eur'))||0;});return t;}
   function buildUrl(){return CHECKOUT_COMPLETO;}
@@ -564,16 +566,16 @@ function toggleFaq(btn){
   var upsellModal=document.getElementById('upsell-modal');
   function openUpsell(){if(!upsellModal)return;upsellModal.hidden=false;document.body.classList.add('cart-open');}
   function closeUpsell(){if(!upsellModal)return;upsellModal.hidden=true;document.body.classList.remove('cart-open');}
-  if(triggerBasic){triggerBasic.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(upsellModal){openUpsell();}else{window.location.href=CHECKOUT_BASIC;}});}
+  if(triggerBasic){triggerBasic.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(upsellModal){openUpsell();}else{goCheckout(CHECKOUT_BASIC);}});}
   var upsellAccept=document.getElementById('upsell-accept');
-  if(upsellAccept){upsellAccept.addEventListener('click',function(ev){ev.preventDefault();closeUpsell();window.location.href=CHECKOUT_UPSELL;});}
+  if(upsellAccept){upsellAccept.addEventListener('click',function(ev){ev.preventDefault();closeUpsell();goCheckout(CHECKOUT_UPSELL);});}
   var upsellDecline=document.getElementById('upsell-decline');
-  if(upsellDecline){upsellDecline.addEventListener('click',function(ev){ev.preventDefault();closeUpsell();window.location.href=CHECKOUT_BASIC;});}
+  if(upsellDecline){upsellDecline.addEventListener('click',function(ev){ev.preventDefault();closeUpsell();goCheckout(CHECKOUT_BASIC);});}
   if(upsellModal){upsellModal.querySelectorAll('[data-upsell-close]').forEach(function(el){el.addEventListener('click',closeUpsell);});}
   var triggerCompleto=document.getElementById('cta-completo');
-  if(triggerCompleto){triggerCompleto.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();window.location.href=CHECKOUT_COMPLETO;});}
+  if(triggerCompleto){triggerCompleto.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();goCheckout(CHECKOUT_COMPLETO);});}
   var trigger=document.getElementById('cta-final');
-  if(trigger){trigger.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();window.location.href=CHECKOUT_COMPLETO;});}
+  if(trigger){trigger.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();goCheckout(CHECKOUT_COMPLETO);});}
   if(modal){modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeCart);});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeCart();});}
   renderCart();
 })();
