@@ -3,513 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robótica Infantil™ — Guia de Projetos de Robótica para Crianças</title>
-<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--crema:#0B0B0B;--crema2:#1A1A1A;--gris:#141414;--tinta:#222F3B;--rojo:#E5392C;--rojo2:#F36C2A;--verde:#2BA84A;--verde-d:#1E7E37;--morado:#9333EA;--azul:#2563EB;--rosa:#EC4699;--amarillo:#FFD400;--txt:#475561;--r:18px}html{scroll-behavior:smooth}html,body{background:var(--crema)}body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}h1,h2,h3{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}a{text-decoration:none;color:inherit}img{display:block;max-width:100%;height:auto}.wrap{max-width:680px;margin:0 auto;padding:0 18px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.sep{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12),transparent);border:none;margin:0}.btn{display:block;width:100%;border:none;cursor:pointer;text-align:center;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;letter-spacing:.01em;color:#fff;font-size:clamp(15px,3.6vw,19px);padding:20px 22px;border-radius:16px;text-transform:uppercase;line-height:1.25;transition:transform .15s,box-shadow .2s}.btn:active{transform:scale(.98)}.btn-rojo{background:var(--rojo);box-shadow:0 6px 0 #b9281d}.btn-rojo:hover{box-shadow:0 8px 22px rgba(229,57,44,.45)}.btn-verde{background:var(--verde);box-shadow:0 6px 0 var(--verde-d)}.btn-verde:hover{box-shadow:0 8px 22px rgba(43,168,74,.45)}.btn-pulse{animation:pulse 2.2s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}.hero{position:relative;background:radial-gradient(60% 40% at 50% 20%,rgba(255,255,255,.6),transparent),var(--crema);padding:30px 0 40px;overflow:hidden}.hero h1{color:var(--tinta);text-align:center;font-weight:700;line-height:1.05;font-size:clamp(32px,8.5vw,54px);margin-bottom:16px;position:relative}.hero h1 .rojo{color:var(--rojo)}.hero-sub{text-align:center;color:#5b6875;font-size:clamp(15px,4vw,18px);max-width:32rem;margin:0 auto 20px}.hero-sub strong{color:var(--tinta)}@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.feat{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.05);border-radius:14px;padding:13px 14px;font-size:13.5px;font-weight:600;color:var(--tinta);line-height:1.35}.feat .ic{font-size:22px;flex-shrink:0;line-height:1}.badges{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:500;color:#6b7884;text-transform:uppercase;letter-spacing:.05em;margin-bottom:26px;text-align:center}.badges .dot{width:4px;height:4px;border-radius:50%;background:#c3ccd4}.hero-cta{margin-bottom:24px}.infobox{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:20px 22px;text-align:center;color:var(--tinta);font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.05);margin-bottom:30px}.hero-media{display:flex;flex-direction:column;align-items:center;gap:26px}.video-frame{width:min(72%,300px);border:8px solid #1c2630;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);background:#000;aspect-ratio:9/16;position:relative}.video-frame video{width:100%;height:100%;object-fit:cover;display:block}.hero-trust{text-align:center;color:#6b7884;font-size:13px;letter-spacing:.02em;margin-top:6px}section{padding:46px 0}.sec-title{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;color:var(--tinta);text-align:center;font-size:clamp(24px,6vw,38px);line-height:1.15;margin-bottom:6px}.sec-title .rojo{color:var(--rojo)}.under{width:64px;height:5px;background:var(--rojo);border-radius:3px;margin:14px auto 0}.kicker-c{text-align:center;color:var(--rojo);font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-bottom:10px}.prob{background:var(--crema)}.prob-list{display:flex;flex-direction:column;gap:10px;margin:26px 0 30px}.prob-item{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid rgba(0,0,0,.05);border-left:4px solid var(--rojo);border-radius:12px;padding:16px 18px}.prob-x{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:rgba(229,57,44,.12);color:var(--rojo);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-top:1px}.prob-txt{color:#4a5763;font-size:15.5px;line-height:1.55}.prob-cierre{text-align:center;color:var(--rojo);font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:clamp(17px,4vw,24px);font-weight:700;line-height:1.35}.ideal{background:var(--gris)}.ideal-grid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:560px){.ideal-grid{grid-template-columns:1fr 1fr}}.ideal-box{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:16px;padding:22px 20px;box-shadow:0 8px 22px rgba(0,0,0,.04)}.ideal-box.no{background:rgba(229,57,44,.05);border-color:rgba(229,57,44,.18)}.ideal-box h3{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:18px;color:var(--tinta);font-weight:700;margin-bottom:14px}.ideal-list{display:flex;flex-direction:column;gap:12px}.ideal-item{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#4a5763;font-weight:500;line-height:1.4}.ideal-item .mk{flex-shrink:0;font-size:18px;line-height:1.2}.sol h2 .rojo{color:var(--rojo)}.logra{background:var(--crema)}.logra-card{background:#fff;border-radius:24px;padding:30px 22px;box-shadow:0 14px 40px rgba(0,0,0,.06)}.logra-card .sub{text-align:center;color:#6b7884;margin:-2px 0 22px;font-weight:500}.logra .btn{margin-top:24px}.oferta{background:var(--crema)}.buybox{max-width:480px;margin:0 auto}.ck2{width:18px;height:18px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:#fff;flex-shrink:0}.tests{background:var(--gris)}.garan{background:linear-gradient(180deg,#fbeceb,var(--crema))}.garan-box{background:#e4f3e6;border:1px solid #bfe2c5;border-radius:22px;padding:34px 24px;text-align:center}.seal-img{width:180px;height:auto;margin:0 auto 18px;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,.2));animation:floaty 4s ease-in-out infinite}.garan-box p{color:#1f5b2c;font-size:16.5px;font-weight:600;line-height:1.6;max-width:30rem;margin:0 auto}.garan-box p.big{font-weight:800;color:#15401f;margin-top:8px}.bonos-total p .big{display:block;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;color:var(--verde-d);font-size:clamp(20px,5.5vw,28px);margin-top:6px}.faq{background:var(--gris)}.faq-q{background:#fff;border:1px solid #e7ecf1;border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .2s}.faq-q.open{border-color:var(--rojo)}.faq-btn{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:18px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:600;color:var(--tinta);font-size:15.5px;line-height:1.4}.faq-ic{flex-shrink:0;width:26px;height:26px;color:#9aa6b2;transition:transform .25s}.faq-q.open .faq-ic{transform:rotate(180deg);color:var(--rojo)}.faq-a{display:none;padding:0 18px 18px;color:#5a6772;font-size:15px;line-height:1.6}.faq-q.open .faq-a{display:block}.cta-final{background:var(--crema)}.cta-final .kicker-c{margin-bottom:14px}.cta-final h2{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:clamp(18px,4.5vw,28px);font-weight:600;color:var(--tinta);text-align:center;margin-bottom:8px;line-height:1.35}.cta-final p.hi{text-align:center;color:var(--rojo);font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:clamp(18px,5vw,30px);font-weight:700;margin-bottom:28px;line-height:1.3}.before-after{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:16px;overflow:hidden;margin-bottom:30px;box-shadow:0 14px 34px rgba(0,0,0,.06)}.ba-head{display:grid;grid-template-columns:1fr 1fr}.ba-col-head{padding:12px 16px;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:13px}.ba-col-head.izq{background:#f7e9e8;color:#a23127}.ba-col-head.der{background:#e4f3e6;color:var(--verde-d)}.ba-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eef0f3}.ba-cell{padding:12px 16px;font-size:13.5px;line-height:1.45}@media(min-width:560px){.ba-cell{font-size:15px}}.ba-cell.izq{color:#8a98a6}.ba-cell.der{border-left:1px solid #eef0f3;background:rgba(43,168,74,.04);color:var(--tinta);font-weight:700}.cta-micro{text-align:center;color:#6b7884;font-size:14px;margin-top:14px}.cta-micro span{font-weight:700;color:var(--tinta)}footer{background:var(--gris);padding:34px 18px;text-align:center;border-top:1px solid #e7ecf1}footer .fb{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--rojo);font-size:20px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}footer h4{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--tinta);font-weight:600;font-size:16px;margin-bottom:6px}footer p{color:#7b8893;font-size:13.5px;line-height:1.6}footer a{color:#5a6772;font-weight:600}.foot-brand{max-width:26rem;margin:0 auto 22px}.foot-tag{color:#7b8893;font-size:13.5px;line-height:1.55;margin-top:6px}.foot-contact{display:flex;flex-direction:column;gap:12px;max-width:22rem;margin:0 auto 22px;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.04)}.foot-item{display:flex;flex-direction:column;gap:2px}.foot-lbl{color:#8a98a6;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.foot-val{color:var(--tinta);font-weight:600;font-size:14px}.foot-legal p{font-size:12px;line-height:1.6}.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.14)}100%{transform:scale(1)}}.feat .ic{display:inline-block;animation:floaty 3s ease-in-out infinite}.feat:nth-child(2) .ic{animation-delay:.4s}.feat:nth-child(3) .ic{animation-delay:.8s}.feat:nth-child(4) .ic{animation-delay:1.2s}.reveal.in .stat-num{animation:pop .6s ease}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}.feat .ic{animation:none!important}}.bumps{margin:2px 0 14px;display:flex;flex-direction:column;gap:10px}.bump{position:relative;display:flex;align-items:center;gap:11px;background:#fff;border:2px dashed #d6cdbd;border-radius:12px;padding:12px 13px;cursor:pointer;transition:border-color .15s,background .15s}.bump.on{border-color:var(--verde);border-style:solid;background:rgba(43,168,74,.06)}.bump input{position:absolute;opacity:0;width:0;height:0}.bump-check{order:3;flex-shrink:0;width:22px;height:22px;border-radius:6px;border:2px solid #c3ccd4;display:flex;align-items:center;justify-content:center;transition:all .15s;background:#fff}.bump.on .bump-check{background:var(--verde);border-color:var(--verde)}.bump.on .bump-check::after{content:'✓';color:#fff;font-size:13px;font-weight:900;line-height:1}.bump-body{order:1;flex:1;text-align:left;line-height:1.25}.bump-name{display:block;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;color:var(--tinta);font-size:13.5px}.bump-desc{display:block;color:#6b7884;font-size:12px;margin-top:2px}.bump-price{display:flex;flex-direction:column;align-items:flex-end;order:2;flex-shrink:0;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:800;color:var(--verde-d);font-size:13.5px;white-space:nowrap}.cart-total-row{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 4px;margin:10px 0 14px;border-top:1px solid #e2d9c8}.cart-total-lbl{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:600;color:var(--tinta);font-size:15px}.cart-total{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:800;color:var(--verde-d);font-size:24px}.cart-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:stretch;justify-content:flex-end;will-change:transform}.cart-modal[hidden]{display:none}.cart-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:cfade .2s ease}.cart-panel{position:relative;background:var(--crema,#10427D);width:100%;max-width:420px;height:100%;max-height:100%;overflow-y:auto;border-radius:22px 0 0 22px;padding:24px 20px 26px;box-shadow:-12px 0 44px rgba(0,0,0,.28);animation:cslide .3s cubic-bezier(.2,.7,.2,1)}@keyframes cfade{from{opacity:0}to{opacity:1}}@keyframes cslide{from{transform:translateX(100%)}to{transform:none}}.cart-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:none;background:#fff;border-radius:50%;font-size:15px;color:#6b7884;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1);line-height:1}.cart-h{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;color:var(--tinta);font-size:20px;margin-bottom:16px}.cart-main{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:13px 14px;margin-bottom:16px}.cart-main-name{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;color:var(--tinta);font-size:13.5px;line-height:1.3}.cart-main-price{flex-shrink:0;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:800;color:var(--tinta);font-size:16px;white-space:nowrap}.cart-sub{font-size:13px;color:#6b7884;font-weight:600;margin-bottom:10px;text-align:left}.cart-secure{text-align:center;color:#6b7884;font-size:12.5px;margin-top:12px}.bump-urg{display:inline-block;background:linear-gradient(90deg,var(--rojo),var(--morado));color:#FFF;font-weight:900;font-size:12.5px;letter-spacing:.5px;padding:5px 12px;border-radius:9999px;margin-bottom:6px;animation:bumpPulse 1.6s ease-in-out infinite}@keyframes bumpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}.bump-tachado{display:block;margin-right:0;line-height:1.25;text-decoration:line-through;color:#9AA6B2;font-weight:700;font-size:12px;margin-right:5px}.mini-bonos{background:var(--crema)}.mini-bonos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.mini-bono{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:14px 12px 16px;box-shadow:0 8px 22px rgba(0,0,0,.06)}.mini-bono.solo{grid-column:1/-1;max-width:260px;margin:0 auto}.mini-bono .mb-ic{flex-shrink:0;width:100%;max-width:150px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.22);margin-bottom:12px}.mini-bono .mb-ic img{width:100%;height:100%;object-fit:cover;display:block}.mini-bono .mb-body{width:100%}.mini-bono .mb-tag{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;color:var(--rojo);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}.mini-bono .mb-title{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:600;color:var(--tinta);font-size:14px;line-height:1.3}.btn-pill{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;cursor:pointer;text-align:center;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;letter-spacing:.01em;text-transform:none;font-size:clamp(13px,3.2vw,16px);padding:12px 18px;border-radius:9999px;line-height:1.2;transition:transform .15s,box-shadow .2s,background .15s;margin-top:12px}.btn-pill:active{transform:scale(.98)}.btn-pill-verde{background:linear-gradient(180deg,#34c15a,var(--verde));color:#fff;box-shadow:0 8px 22px rgba(43,168,74,.4)}.btn-pill-verde:hover{box-shadow:0 10px 28px rgba(43,168,74,.55);transform:translateY(-1px)}.btn-pill-orange{background:linear-gradient(180deg,#ff8a4c,var(--rojo2));color:#fff;box-shadow:0 8px 22px rgba(243,108,42,.4);max-width:360px;margin-left:auto;margin-right:auto;margin-top:26px}.btn-pill-orange:hover{box-shadow:0 10px 28px rgba(243,108,42,.55);transform:translateY(-1px)}.sec-cta-wrap{text-align:center}.upsell-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}.upsell-modal[hidden]{display:none}.upsell-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);animation:cfade .2s ease}.upsell-panel{position:relative;background:#fff;width:100%;max-width:420px;border-radius:22px;padding:28px 22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.35);text-align:center;animation:upsellPop .3s cubic-bezier(.2,.8,.3,1.2)}@keyframes upsellPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}.upsell-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border:none;background:var(--gris);border-radius:50%;font-size:14px;color:#6b7884;cursor:pointer}.upsell-badge{display:inline-block;background:rgba(243,108,42,.12);color:var(--rojo2);font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:9999px;margin-bottom:14px}.upsell-title{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:clamp(18px,5vw,22px);color:var(--tinta);line-height:1.3;margin-bottom:8px}.upsell-sub{color:#5b6875;font-size:14.5px;line-height:1.5;margin-bottom:18px}.upsell-single{background:rgba(43,168,74,.1);border:2px solid var(--verde);border-radius:14px;padding:16px 10px;margin-bottom:18px;text-align:center}.upsell-lbl{display:block;font-size:11px;font-weight:700;color:#8a98a6;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}.upsell-now-big{display:block;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:clamp(38px,12vw,52px);font-weight:800;color:var(--verde-d);line-height:1.1;margin-top:2px}.upsell-list{list-style:none;text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}.upsell-list li{font-size:13.5px;color:var(--tinta);display:flex;align-items:center;gap:8px;font-weight:500}.upsell-decline{display:block;width:100%;background:none;border:none;color:#8a98a6;font-size:12.5px;font-weight:600;text-decoration:underline;cursor:pointer;margin-top:14px;padding:4px}/* NOVOS CARTÕES DE OFERTA */
-.offers-v2{display:flex;flex-direction:column;gap:18px;margin-top:22px}@media(min-width:700px){.offers-v2{flex-direction:row;align-items:stretch}}.offer-v2{position:relative;border-radius:20px;padding:22px 20px 24px;display:flex;flex-direction:column}.offer-v2-basic{background:#f4f6f8;border:1.5px dashed #c7d0d8}@media(min-width:700px){.offer-v2-basic{flex:0.78}}.offer-v2-completo{background:#fff;color:var(--tinta);box-shadow:0 0 0 2px var(--amarillo),0 0 34px 6px rgba(255,212,0,.55),0 18px 40px rgba(255,212,0,.25);border:1px solid var(--amarillo);padding:28px 20px 28px;overflow:visible}@media(min-width:700px){.offer-v2-completo{flex:1.32;transform:translateY(-6px)}}.ov2-ribbon{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#ff8a4c,var(--rojo2));color:#fff;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.03em;padding:8px 20px;border-radius:9999px;box-shadow:0 10px 22px rgba(243,108,42,.5);white-space:nowrap;z-index:5}.ov2-banner{width:100%;max-width:320px;aspect-ratio:3/2;object-fit:contain;object-position:center center;display:block;margin:0 auto 18px;border-radius:0;box-shadow:none}.ov2-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.ov2-icon{flex-shrink:0;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}.offer-v2-basic .ov2-icon{background:#e4e9ed}.offer-v2-completo .ov2-icon{background:rgba(243,108,42,.12)}.ov2-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.65}.ov2-name{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:17px}.offer-v2-basic .ov2-name{color:var(--tinta)}.ov2-price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}.ov2-price-row-solo{justify-content:center;margin-bottom:16px}.ov2-price{font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1}.offer-v2-basic .ov2-price{color:var(--tinta)}.offer-v2-completo .ov2-price{color:var(--rojo2)}.ov2-price-note{font-size:12px;opacity:.6}.offer-v2-basic .ov2-price-row{margin-bottom:16px}.ov2-feats{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:20px;flex:1}.ov2-feats li{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;font-weight:700;line-height:1.4;text-transform:uppercase;letter-spacing:.01em}.offer-v2-basic .ov2-feats li{color:#4a5560}.offer-v2-completo .ov2-feats li{color:#3d4750}.ov2-feats li::marker{content:none}.ov2-btn{border:none;cursor:pointer;width:100%;padding:15px 18px;border-radius:9999px;font-family:'Fredoka','Poppins',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:clamp(14px,3.4vw,16px);transition:transform .15s,box-shadow .2s}.ov2-btn:active{transform:scale(.98)}.ov2-btn-basic{background:#fff;color:var(--tinta);border:2px solid #c7d0d8}.ov2-btn-basic:hover{background:#fff;border-color:#9aa6b2}.ov2-btn-completo{background:linear-gradient(180deg,#34c15a,var(--verde));color:#fff;box-shadow:0 10px 26px rgba(43,168,74,.5)}.ov2-btn-completo:hover{box-shadow:0 12px 30px rgba(43,168,74,.65);transform:translateY(-1px)}.ov2-access{text-align:center;font-size:11.5px;color:#8a98a6;margin-top:12px}.ov2-feats-check{gap:16px}.ov2-feats-check li{align-items:center;text-transform:none;letter-spacing:normal;font-size:13.5px;line-height:1.35}.ov2-check{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--verde);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;line-height:1}.showcase-outer{position:relative;padding:8px 0 4px}.showcase-scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 46px 10px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-behavior:auto}.showcase-scroll::-webkit-scrollbar{display:none}.showcase-card{flex:0 0 68%;max-width:250px;scroll-snap-align:center}.showcase-card .video-frame{width:100%;margin:0}.showcase-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(34,47,59,.65);color:#fff;font-size:20px;font-weight:700;cursor:pointer;z-index:6;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 6px 16px rgba(0,0,0,.25)}.showcase-arrow:active{transform:translateY(-50%) scale(.92)}.showcase-arrow-l{left:2px}.showcase-arrow-r{right:2px}.yt-play-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(229,9,20,.92);border:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;box-shadow:0 8px 22px rgba(0,0,0,.4);transition:transform .15s,background .15s}.yt-play-blue{background:rgba(37,99,235,.92)}.yt-play-overlay svg{margin-left:3px}.yt-play-overlay:active{transform:translate(-50%,-50%) scale(.9)}.yt-play-overlay.hide{display:none}video::-webkit-media-controls-start-playback-button{display:none!important;opacity:0!important;pointer-events:none!important}.hero h1{color:#fff}.hero-sub{color:#d9ecfc}.hero-sub strong{color:#fff}.hero-trust{color:#a9cceb}.badges{color:#a9cceb}.badges .dot{background:#5c88b3}.sec-title{color:#fff}.cta-final h2{color:#fff}.cta-micro{color:#a9cceb}.cta-micro span{color:#fff}footer h4{color:#fff}footer p{color:#a9cceb}footer a{color:#d9ecfc}.foot-tag{color:#a9cceb}.foot-val{color:#fff}.foot-lbl{color:#8fb9dd}.foot-contact{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}.hero h1 .rojo{color:var(--amarillo)}.sec-title .rojo{color:var(--amarillo)}.kicker-c{color:var(--amarillo)}.prob-cierre{color:var(--amarillo)}.cta-final p.hi,.mini-bonos p.hi{color:var(--amarillo)}.prob-item{border:2px solid var(--amarillo)}.feat{border:2px solid var(--amarillo)}.ideal-box{border:2px solid var(--amarillo)}.t-card{border:2px solid var(--amarillo)}.faq-q{border:2px solid var(--amarillo)}.mini-bono{border:2px solid var(--amarillo)}.logra-card{border:2px solid var(--amarillo)}.before-after{border:2px solid var(--amarillo)}.infobox{border:2px solid var(--amarillo)}.bump{border:2px solid var(--amarillo)}.cart-main{border:2px solid var(--amarillo)}.foot-contact{border:2px solid var(--amarillo)}.gal-card{border:4px solid var(--amarillo)}.btn-rojo,.btn-verde,.btn-pill-orange,.btn-pill-verde,.ov2-btn-completo{background:var(--amarillo)!important;color:var(--tinta)!important;border-color:var(--amarillo)!important;box-shadow:0 6px 0 #C9A600,0 10px 24px rgba(255,212,0,.4)!important}.ov2-btn-basic{background:rgba(255,255,255,.55)!important;color:var(--tinta)!important;border:2px solid #c7d0d8!important;box-shadow:none!important}.btn-rojo:hover,.btn-verde:hover,.btn-pill-orange:hover,.btn-pill-verde:hover,.ov2-btn-completo:hover{box-shadow:0 6px 0 #C9A600,0 10px 28px rgba(255,212,0,.55)!important}</style>
-<script async src="https://trackeamento-vip.vercel.app/t.js" data-pixels="1044415142036959"></script>
-<style>
-.hero-price{display:flex;flex-direction:column;align-items:center;margin:4px 0 14px;color:#fff;text-align:center}
-.hero-price .hp-k{font:600 14px 'Fredoka',sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.hero-price .hp-v{font:700 46px/1.05 'Fredoka',sans-serif;color:var(--amarillo);text-shadow:0 3px 0 rgba(0,0,0,.18)}
-.hero-price .hp-n{font-size:13.5px;opacity:.85}
-.como .passos{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.passo{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.passo>b{flex:0 0 38px;height:38px;border-radius:50%;background:var(--amarillo);color:var(--tinta);font:700 20px/38px 'Fredoka',sans-serif;text-align:center}
-.passo strong{display:block;font:700 18px 'Fredoka',sans-serif;color:var(--tinta)}
-.passo p{font-size:14.5px;line-height:1.45;color:#475561;margin-top:3px}
-.constroi{margin-top:22px;text-align:center}
-.ct-t{color:#fff;font:600 17px 'Fredoka',sans-serif;margin-bottom:12px}
-.ct-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.ct-chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:30px;padding:7px 13px;font-size:14px;font-weight:600}
-.of-sub{text-align:center;color:#fff;opacity:.92;font-size:15.5px;line-height:1.5;margin:14px auto 0;max-width:520px}
-.ov2-per{text-align:center;font-size:14px;color:#1E7E37;margin:-4px 0 10px}
-@media(max-width:699px){.offers-v2{flex-direction:column-reverse}.offer-v2-completo{margin-top:14px}}
-.sticky-buy{position:fixed;left:10px;right:10px;bottom:10px;z-index:900;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s ease}
-.sticky-buy.show{transform:none}
-.sb-txt{flex:1;display:flex;flex-direction:column;line-height:1.2}
-.sb-txt b{font:700 15px 'Fredoka',sans-serif;color:var(--tinta)}
-.sb-txt span{font-size:12px;color:#6b7884}
-.sb-btn{background:var(--verde);color:#fff;text-decoration:none;font:700 17px 'Fredoka',sans-serif;padding:13px 20px;border-radius:14px;box-shadow:0 4px 0 var(--verde-d);white-space:nowrap}
-@media(min-width:900px){.sticky-buy{left:50%;right:auto;width:560px;margin-left:-280px}}
-body.cart-open .sticky-buy{display:none}
-</style>
-</head>
-<body class="gradient">
-
-
-
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <h1>Tire seu filho das telas com <span class="rojo">+100 projetos de robótica</span> para construir em casa</h1>
-    <div class="hero-media">
-      <div class="video-frame" id="video-frame-wm">
-        <video poster="midia/vsl-poster.webp" src="midia/vsl.mp4" controls="" playsinline="" preload="metadata" width="540" height="960"></video>
-        <button class="yt-play-overlay yt-play-blue" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button>
-      </div>
-    </div>
-    <p class="hero-sub" style="margin-top:20px">Aulas em vídeo passo a passo para ele <strong>criar, aprender e se divertir</strong> com projetos incríveis.</p>
-    <div class="features">
-      <div class="feat">
-<span class="ic">🤖</span><span>Projetos de robótica passo a passo em vídeo</span>
-</div>
-      <div class="feat">
-<span class="ic">🧠</span><span>Estimula a lógica, a criatividade e o raciocínio</span>
-</div>
-      <div class="feat">
-<span class="ic">🏠</span><span>Materiais simples que você já tem em casa</span>
-</div>
-      <div class="feat">
-<span class="ic">👨‍👩‍👧</span><span>Momentos de verdade, longe da tela</span>
-</div>
-    </div>
-    <div class="badges">
-      <span>✅ Acesso imediato</span><span class="dot"></span>
-      <span>Acesso vitalício</span><span class="dot"></span>
-      <span>Atualizações incluídas</span>
-    </div>
-    <div class="infobox">👉 Acesso imediato a <strong>+100 vídeos</strong> de projetos de robótica, passo a passo simples, para desenvolver <strong>criatividade, lógica e competências do futuro</strong> aprendendo na prática.</div>
-    <div class="hero-cta">
-      <a class="btn btn-verde btn-pulse" href="#oferta-2990">⚡ Quero começar agora →</a>
-    </div>
-    <p class="hero-trust">🛡️ Garantia de 14 dias · 🔒 Pagamento seguro · 📧 Acesso imediato</p>
-  </div>
-</section>
-
-<hr class="sep">
-
-<!-- PROB -->
-<section class="prob">
-  <div class="wrap">
-    <h2 class="sec-title">Se aí em casa as telas estão ocupando <span class="rojo">cada vez mais tempo…</span>
-</h2>
-    <div class="under"></div>
-    <div class="prob-list">
-      <div class="prob-item reveal">
-<span class="prob-x">✕</span><p class="prob-txt">Você diz que está na hora de largar o celular ou o tablet, mas pouco depois já estão grudados na tela de novo.</p>
-</div>
-      <div class="prob-item reveal">
-<span class="prob-x">✕</span><p class="prob-txt">Encontrar uma atividade que realmente desperte o interesse das crianças parece cada vez mais difícil.</p>
-</div>
-      <div class="prob-item reveal">
-<span class="prob-x">✕</span><p class="prob-txt">Você gostaria que usassem o tempo livre para criar, experimentar e descobrir coisas novas — e não apenas para ver vídeos.</p>
-</div>
-      <div class="prob-item reveal">
-<span class="prob-x">✕</span><p class="prob-txt">Muitas atividades educativas perdem a graça rapidamente e acabam esquecidas ao fim de poucos dias.</p>
-</div>
-      <div class="prob-item reveal">
-<span class="prob-x">✕</span><p class="prob-txt">Você quer prepará-los para um mundo cada vez mais tecnológico, mas de uma forma simples, divertida e adequada à idade deles.</p>
-</div>
-    </div>
-  </div>
-</section>
-
-<!-- SHOWCASE VIDEO -->
-<section class="prob" style="padding-top:0">
-  <div class="wrap">
-    <p class="prob-cierre" style="margin-bottom:22px">Veja só o que outras crianças já construíram com as próprias mãos 👇</p>
-  </div>
-  <div class="showcase-outer">
-    <button class="showcase-arrow showcase-arrow-l" onclick="var s=document.getElementById('showcase-scroll');var c=s.querySelector('.showcase-card');s.scrollBy({left:-(c.getBoundingClientRect().width+14),behavior:'smooth'})" aria-label="Vídeo anterior">‹</button>
-    <div class="showcase-scroll" id="showcase-scroll">
-      <div class="showcase-card">
-        <div class="video-frame"><video src="midia/video-51615ce0.mp4" controls playsinline preload="none" poster="midia/img-a4be95f8.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame"><video src="midia/video-fc911a58.mp4" controls playsinline preload="none" poster="midia/img-c36fa3b2.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame"><video src="midia/video-d82e1111.mp4" controls playsinline preload="none" poster="midia/img-a3ab98b9.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame"><video src="midia/video-bcd2679a.mp4" controls playsinline preload="none" poster="midia/img-f252cf8a.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame"><video src="midia/video-990cebb0.mp4" controls playsinline preload="none" poster="midia/img-d41da6c3.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame"><video src="midia/video-9ebb28f8.mp4" controls playsinline preload="none" poster="midia/img-5fe0fb03.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div>
-      </div>
-    </div>
-    <button class="showcase-arrow showcase-arrow-r" onclick="var s=document.getElementById('showcase-scroll');var c=s.querySelector('.showcase-card');s.scrollBy({left:c.getBoundingClientRect().width+14,behavior:'smooth'})" aria-label="Próximo vídeo">›</button>
-  </div>
-</section>
-
-
-<!-- COMO FUNCIONA -->
-<section class="como">
-  <div class="wrap">
-    <div class="kicker-c" style="color:var(--amarillo)">⚙️ Simples assim</div>
-    <h2 class="sec-title">Como funciona</h2>
-    <div class="under"></div>
-    <div class="passos">
-      <div class="passo"><b>1</b><div><strong>Escolha um projeto</strong><p>São +100 opções: carrinhos, robôs, guindastes, ventiladores, barcos e muito mais.</p></div></div>
-      <div class="passo"><b>2</b><div><strong>Separe os materiais</strong><p>Papelão, garrafa, tampinha, palito e um motorzinho barato. A maioria você já tem em casa.</p></div></div>
-      <div class="passo"><b>3</b><div><strong>Monte junto com o vídeo</strong><p>Cada aula mostra o passo a passo, sem pressa, e o mapa mental ajuda a criança a seguir sozinha.</p></div></div>
-      <div class="passo"><b>4</b><div><strong>Veja funcionar! 🎉</strong><p>O orgulho de ver o próprio robô andando faz a criança querer fazer o próximo.</p></div></div>
-    </div>
-    <div class="constroi">
-      <p class="ct-t">Alguns dos projetos que vocês vão construir:</p>
-      <div class="ct-chips"><span>🚗 Carrinho com motor</span><span>🚁 Helicóptero de papelão</span><span>🌀 Ventilador turbo</span><span>🛗 Escada rolante</span><span>🖍️ Robô que desenha</span><span>🏗️ Guindaste</span><span>⛵ Barco</span><span>🤖 Robôs de papelão</span><span>+ muitos outros</span></div>
-    </div>
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">⚡ Quero começar hoje →</a></div>
-  </div>
-</section>
-
-<hr class="sep">
-
-<!-- COMPARA -->
-<section class="cta-final compara-early">
-  <div class="wrap">
-    <h2>E se as próximas tardes fossem diferentes?</h2>
-    <p class="hi">Em vez de apenas ver, jogar e passar horas na frente das telas… as crianças podem criar algo com as próprias mãos. 🤖</p>
-    <div class="before-after">
-      <div class="ba-head">
-        <div class="ba-col-head izq">Sem Robótica Infantil</div>
-        <div class="ba-col-head der">Com Robótica Infantil</div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-cell izq">📱 Horas grudados no celular ou tablet</div>
-        <div class="ba-cell der">🤖 Tardes construindo projetos que funcionam</div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-cell izq">😩 "Não tenho nada para fazer…"</div>
-        <div class="ba-cell der">💡 Sempre um novo projeto para descobrir</div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-cell izq">🎮 Apenas consumir telas e conteúdos</div>
-        <div class="ba-cell der">🧠 Criar, experimentar e aprender na prática</div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-cell izq">💸 Atividades e kits que podem ficar caros</div>
-        <div class="ba-cell der">🏠 Projetos com materiais simples e acessíveis</div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-cell izq">💤 Tédio e pouca criatividade</div>
-        <div class="ba-cell der">⚙️ Curiosidade, raciocínio e vontade de descobrir</div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-cell izq">⏰ Poucos momentos juntos</div>
-        <div class="ba-cell der">❤️ Mais momentos para criar e aprender em família</div>
-      </div>
-    </div>
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">⚡ Quero meu acesso agora →</a></div>
-  </div>
-</section>
-
-<hr class="sep">
-
-<!-- MAPAS MENTAIS (carrossel infinito) -->
-<style>
-.mapas{background:var(--crema);padding:46px 0;overflow:hidden}
-.mapas .sec-title{color:#fff}
-.mapas .mm-sub{text-align:center;color:rgba(255,255,255,.85);font-size:clamp(14px,3.8vw,17px);max-width:32rem;margin:16px auto 0}
-.mapas .mm-sub strong{color:var(--amarillo)}
-.mm-rows{display:flex;flex-direction:column;gap:16px;margin-top:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+<title>Robótica Infantil™ — +100 projetos de robótica para construir em casa</title>
+<meta name="description" content="+100 projetos de robótica em vídeo, passo a passo, com materiais simples, para a criança aprender construindo.">
+<meta name="theme-color" content="#26297A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="midia/vsl-poster.webp">
+<style>:root{--laranja:#F97316;--laranja-d:#E2620B;--marinho:#26297A;--amarelo:#FFC93C;--tinta:#1F2937;--suave:#4B5563;--fundo:#F7F8FF;--linha:#E2E5F5;--verde:#16A34A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--tinta);background:var(--fundo);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.faixa{max-width:1080px;margin:0 auto;padding:0 16px}.estreita{max-width:760px}
+h1,h2,h3{font-weight:800;line-height:1.15}
+h2{font-size:clamp(24px,5.6vw,36px);text-align:center}
+h2 span,h1 span{color:var(--laranja)}
+.sub{text-align:center;color:var(--suave);font-size:16px;margin:10px auto 0;max-width:620px}
+.centro{text-align:center;margin-top:26px}
+.etiqueta{display:table;margin:0 auto 12px;background:#E8E9FB;color:var(--marinho);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px}
+/* botões */
+.botao{display:inline-block;text-decoration:none;font:800 16px Montserrat,sans-serif;border-radius:999px;padding:15px 28px;border:none;cursor:pointer;text-align:center;transition:transform .15s,filter .15s}
+.botao:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.principal{background:var(--laranja);color:#fff;box-shadow:0 8px 18px rgba(249,115,22,.32)}
+.secundario{background:#fff;color:var(--marinho);border:2px solid var(--marinho)}
+.branco{background:#fff;color:var(--marinho)}
+.botao.pq{padding:10px 18px;font-size:14px}
+.largo{display:block;width:100%}
+/* topo */
+.topbar{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:50}
+.topbar .faixa{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--marinho);font-weight:600;font-size:18px}
+.logo b{font-weight:800;color:var(--laranja);margin-left:3px}
+.lg-ic{width:38px;height:38px;border-radius:12px;background:#E8E9FB;display:grid;place-items:center;font-size:22px}
+.topo{padding:34px 0 44px;background:radial-gradient(circle at 85% 15%,#FFE9C7 0,transparent 45%),radial-gradient(circle at 8% 85%,#DFE3FF 0,transparent 42%);text-align:center}
+.topo h1{font-size:clamp(29px,7.4vw,48px);max-width:820px;margin:0 auto}
+.lead{font-size:17px;color:var(--suave);max-width:640px;margin:14px auto 0}
+.lead strong{color:var(--tinta)}
+.vsl{max-width:340px;margin:26px auto 0}
+.acoes{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px}
+.acoes .botao{min-width:290px}
+.confianca{font-size:13px;color:var(--suave);margin-top:16px}
+/* vídeo */
+.video-frame{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(38,41,122,.22);aspect-ratio:9/16}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;border:none;background:var(--laranja);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 8px rgba(249,115,22,.25);transition:opacity .2s}
+.yt-play-overlay.big{width:78px;height:78px}
+.yt-play-overlay.hide{opacity:0;pointer-events:none}
+/* seções */
+.sec{padding:54px 0}.sec.alt{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(38,41,122,.05)}
+.card .ic{font-size:30px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--suave);font-size:15px}
+.grid4{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+.grid4{grid-template-columns:1fr 1fr}.grid4 .card{padding:16px}.grid4 .card h3{font-size:15.5px}.grid4 .card p{font-size:13.5px}
+@media(min-width:960px){.grid4{grid-template-columns:repeat(4,1fr)}}
+/* carrossel de vídeos */
+.scroller-wrap{position:relative;max-width:1080px;margin:26px auto 0}
+.scroller{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 18px;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.vcard{flex:0 0 62%;max-width:250px;scroll-snap-align:center}
+.arrow{position:absolute;top:44%;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--marinho);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.arrow.l{left:6px}.arrow.r{right:6px}
+/* dores */
+.dores{display:grid;gap:12px;margin-top:26px}
+@media(min-width:760px){.dores{grid-template-columns:1fr 1fr}}
+.dor{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-left:5px solid var(--laranja);border-radius:14px;padding:16px 18px}
+.dor span{flex:0 0 26px;height:26px;border-radius:50%;background:#FFE4D1;color:var(--laranja);font-weight:800;display:grid;place-items:center;font-size:13px}
+.dor p{font-size:15px;color:var(--suave)}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.cp-col{border-radius:18px;padding:18px 16px;border:1px solid var(--linha);background:#fff}
+.cp-col h3{font-size:15px;margin-bottom:10px}
+.cp-col ul{list-style:none;display:grid;gap:9px;font-size:14px}
+.sem{background:#FAFAFB}.sem h3{color:#9CA3AF}.sem li{color:#6B7280}
+.com{border:2px solid var(--marinho)}.com h3{color:var(--marinho)}.com li{font-weight:600}
+/* mapas */
+.mm-rows{display:flex;flex-direction:column;gap:14px;margin-top:28px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .mm-row{overflow:hidden}
-.mm-track{display:flex;gap:14px;width:max-content;animation:mm-left 70s linear infinite;will-change:transform}
-.mm-row.rev .mm-track{animation-name:mm-right}
-.mm-rows{pointer-events:none;-webkit-user-select:none;user-select:none}
-.mm-card{flex:0 0 auto;width:clamp(140px,38vw,200px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25);border:3px solid #fff}
-.mm-card img{width:100%;height:100%;object-fit:cover}
-@keyframes mm-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
-@keyframes mm-right{from{transform:translateX(calc(-50% - 7px))}to{transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.mm-row{overflow-x:auto}}
+.mm-track{display:flex;gap:12px;width:max-content;animation:mm 70s linear infinite}
+.mm-row.rev .mm-track{animation-direction:reverse}
+.mm-card{flex:0 0 auto;width:150px;border-radius:12px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 6px 14px rgba(38,41,122,.08);background:#fff}
+@media(min-width:700px){.mm-card{width:190px}}
+@keyframes mm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* passos */
+.passos{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.passos{grid-template-columns:1fr 1fr}}
+.passo b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--amarelo);color:var(--tinta);font-weight:800;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.chips span{background:#E8E9FB;color:var(--marinho);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700}
+/* bônus */
+.bonus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(min-width:900px){.bonus{grid-template-columns:repeat(5,1fr)}}
+.bcard{background:var(--fundo);border:1px solid var(--linha);border-radius:16px;padding:12px;text-align:center}
+.bcard img{border-radius:10px;margin:0 auto 10px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.bcard .tag{display:inline-block;background:var(--laranja);color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:3px 10px}
+.bcard h3{font-size:14.5px;margin-top:7px}
+.bcard p{font-size:12.5px;color:var(--suave);margin-top:4px}
+.bonus .bcard:first-child{grid-column:1/-1}
+.bonus .bcard:first-child img{max-width:180px}
+@media(min-width:900px){.bonus .bcard:first-child{grid-column:auto}}
+/* planos */
+.planos{display:grid;gap:18px;margin-top:30px;align-items:start}
+@media(min-width:820px){.planos{grid-template-columns:1.15fr .85fr}}
+.plano{position:relative;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:26px 22px;box-shadow:0 10px 26px rgba(38,41,122,.07)}
+.plano.destaque{border:3px solid var(--marinho);box-shadow:0 18px 44px rgba(38,41,122,.18);padding-top:34px}
+.fita{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--marinho);color:#fff;font-weight:800;font-size:13px;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.pl-img{border-radius:14px;margin-bottom:16px}
+.plano h3{font-size:21px;text-align:center}
+.pl-desc{text-align:center;color:var(--suave);font-size:14px}
+.preco{text-align:center;font-weight:800;font-size:46px;color:var(--marinho);margin-top:8px;line-height:1.1}
+.preco.pq{font-size:36px;color:var(--tinta)}
+.pl-nota{text-align:center;color:var(--verde);font-size:13.5px;font-weight:600;margin-bottom:16px}
+.plano ul{list-style:none;display:grid;gap:9px;margin-bottom:20px}
+.plano li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.ck{flex:0 0 20px;height:20px;margin-top:1px}.ck circle{fill:var(--marinho)}
+.plano li.no{color:#9CA3AF}.x{flex:0 0 20px;height:20px;border-radius:50%;background:#F1F2F6;color:#9CA3AF;font-size:11px;font-weight:800;display:grid;place-items:center}
+.pl-mini{text-align:center;font-size:13px;color:var(--suave);margin-top:10px}
+/* garantia */
+.garantia{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:760px;margin:0 auto;padding:30px 24px}
+.garantia img{width:150px}
+.garantia h2{font-size:26px;margin-bottom:8px}
+.garantia p{color:var(--suave);margin-top:6px}
+.garantia strong{color:var(--marinho)}
+@media(min-width:700px){.garantia{flex-direction:row;text-align:left}.garantia h2{text-align:left}}
+/* faq */
+.faq{display:grid;gap:10px;margin-top:26px}
+.faq-q{background:var(--fundo);border:1px solid var(--linha);border-radius:14px}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:none;padding:16px 18px;text-align:left;font:700 15px Montserrat,sans-serif;color:var(--tinta);cursor:pointer}
+.faq-ic{width:20px;height:20px;flex:none;color:var(--marinho);transition:transform .2s}
+.faq-q.open .faq-ic{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 18px 16px;color:var(--suave);font-size:14.5px}
+.faq-q.open .faq-a{display:block}
+/* final */
+.final{background:var(--marinho);color:#fff;border-radius:26px;padding:40px 24px;text-align:center;max-width:820px;margin:0 auto}
+.final h2{color:#fff}.final p{opacity:.88;margin:12px 0 22px;font-size:15px}
+footer{background:#fff;border-top:1px solid var(--linha);padding:34px 0 110px;text-align:center}
+footer .logo{justify-content:center;margin-bottom:12px}
+footer p{color:var(--suave);font-size:14px;max-width:520px;margin:6px auto 0}footer p.pq{font-size:12.5px}
+/* barra fixa */
+.sticky-buy{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 12px 32px rgba(38,41,122,.25);transform:translateY(140%);transition:transform .3s}
+.sticky-buy.show{transform:none}
+.sb-txt{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.sb-txt b{font-size:14.5px;color:var(--marinho)}.sb-txt span{font-size:12px;color:var(--suave)}
+.sticky-buy .botao{padding:12px 20px;font-size:15px}
+@media(min-width:900px){.sticky-buy{left:50%;right:auto;width:560px;margin-left:-280px}}
+body.cart-open{overflow:hidden}body.cart-open .sticky-buy{display:none}
+/* upsell */
+.upsell-modal[hidden]{display:none}
+.upsell-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.upsell-overlay{position:absolute;inset:0;background:rgba(17,20,60,.6)}
+.upsell-panel{position:relative;background:#fff;border-radius:22px;padding:28px 22px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.upsell-close{position:absolute;top:10px;right:12px;border:none;background:#F1F2F6;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px}
+.upsell-badge{display:inline-block;background:#FFE4D1;color:var(--laranja-d);font-weight:800;font-size:12px;border-radius:999px;padding:5px 12px}
+.upsell-title{font-size:21px;margin-top:12px}
+.upsell-sub{color:var(--suave);font-size:14.5px;margin-top:8px}
+.upsell-single{display:flex;flex-direction:column;align-items:center;margin:16px 0;background:var(--fundo);border-radius:16px;padding:14px}
+.upsell-lbl{font-size:13px;color:var(--suave);font-weight:600}
+.upsell-now-big{font-size:40px;font-weight:800;color:var(--marinho)}
+.upsell-list{list-style:none;text-align:left;display:grid;gap:8px;margin-bottom:18px;font-size:14px}
+.ck2{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--marinho);color:#fff;font-size:11px;margin-right:8px}
+.btn-pill{display:block;width:100%;border:none;border-radius:999px;padding:15px 18px;font:800 15.5px Montserrat,sans-serif;cursor:pointer}
+.btn-pill-verde{background:var(--laranja);color:#fff;box-shadow:0 8px 18px rgba(249,115,22,.32)}
+.upsell-decline{background:none;border:none;color:#9CA3AF;font:600 13px Montserrat,sans-serif;margin-top:12px;cursor:pointer;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<section class="mapas">
-  <div class="wrap">
-    <div class="kicker-c" style="color:var(--amarillo)">🧠 Mapas mentais passo a passo</div>
-    <h2 class="sec-title">Cada projeto com um <span class="rojo">mapa mental</span> fácil de seguir</h2>
-    <div class="under"></div>
-    <p class="mm-sub">Materiais, <strong>moldes de recorte com medidas</strong> e o passo a passo com fotos, tudo numa folha só para a criança acompanhar.</p>
-  </div>
-  <div class="mm-rows">
-    <div class="mm-row"><div class="mm-track"><div class="mm-card"><img src="mapas/mapa-01.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-02.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-03.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-04.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-05.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-06.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-07.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-08.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-09.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-10.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-11.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-12.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-01.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-02.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-03.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-04.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-05.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-06.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-07.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-08.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-09.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-10.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-11.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-12.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div></div></div>
-    <div class="mm-row rev"><div class="mm-track"><div class="mm-card"><img src="mapas/mapa-13.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-14.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-15.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-16.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-17.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-18.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-19.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-20.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-21.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-22.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-23.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card"><img src="mapas/mapa-24.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-13.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-14.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-15.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-16.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-17.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-18.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-19.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-20.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-21.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-22.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-23.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-24.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async"></div></div></div>
-  </div>
-  <div class="wrap">
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">⚡ Quero os projetos agora →</a></div>
-  </div>
-</section>
+<script async src="https://trackeamento-vip.vercel.app/t.js" data-pixels="1044415142036959"></script>
+</head>
+<body>
 
-<!-- SOL -->
-<hr class="sep">
+<header class="topbar"><div class="faixa"><a class="logo" href="#topo"><span class="lg-ic">🤖</span><span>Robótica<b>Infantil</b></span></a><a class="botao principal pq" href="#oferta-2990">Quero o meu</a></div></header>
 
-<!-- MINI BONUS -->
-<section class="mini-bonos">
-  <div class="wrap">
-    <div class="kicker-c">🎁 Bônus incluídos</div>
-    <h2 class="sec-title">Além dos <span class="rojo">+100 projetos</span></h2>
-    <div class="under"></div>
-    <p class="hi" style="margin-top:18px">Ao garantir seu acesso hoje, você recebe tudo isso de bônus, sem pagar nada a mais 🎉</p>
-    <div class="mini-bonos-grid">
-      <div class="mini-bono solo">
-        <div class="mb-ic"><img src="midia/img-5c6d014b.webp" alt="Bônus 1" loading="lazy"></div>
-        <div class="mb-body">
-          <div class="mb-tag">Bônus 1</div>
-          <div class="mb-title">Guia da Robótica para Iniciantes (Primeiros Passos)</div>
-        </div>
-      </div>
-      <div class="mini-bono">
-        <div class="mb-ic"><img src="midia/img-58341777.webp" alt="Bônus 2" loading="lazy"></div>
-        <div class="mb-body">
-          <div class="mb-tag">Bônus 2</div>
-          <div class="mb-title">100 Truques de Magia Passo a Passo</div>
-        </div>
-      </div>
-      <div class="mini-bono">
-        <div class="mb-ic"><img src="midia/img-7e59fb13.webp" alt="Bônus 3" loading="lazy"></div>
-        <div class="mb-body">
-          <div class="mb-tag">Bônus 3</div>
-          <div class="mb-title">27 Truques com Cartas para Aprender em Casa</div>
-        </div>
-      </div>
-      <div class="mini-bono">
-        <div class="mb-ic"><img src="midia/img-f0bb3d87.webp" alt="Bônus 4" loading="lazy"></div>
-        <div class="mb-body">
-          <div class="mb-tag">Bônus 4</div>
-          <div class="mb-title">Piadas Infantis — Para Rir com Pais e Filhos</div>
-        </div>
-      </div>
-      <div class="mini-bono">
-        <div class="mb-ic"><img src="midia/img-8aae7c66.webp" alt="Bônus 5" loading="lazy"></div>
-        <div class="mb-body">
-          <div class="mb-tag">Bônus 5</div>
-          <div class="mb-title">100 Atividades Criativas — Diversão e Aprendizagem em Família</div>
-        </div>
-      </div>
+<section class="topo" id="topo"><div class="faixa">
+  <span class="etiqueta">Robótica com materiais simples</span>
+  <h1>Tire seu filho das telas com <span>+100 projetos de robótica</span> para construir em casa</h1>
+  <p class="lead">Aulas em vídeo, passo a passo, para ele <strong>criar, aprender e se divertir</strong> com projetos que funcionam de verdade.</p>
+  <div class="vsl"><div class="video-frame"><video poster="midia/vsl-poster.webp" src="midia/vsl.mp4" controls playsinline preload="metadata" width="540" height="960"></video><button class="yt-play-overlay big" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div>
+  <div class="acoes hero-cta"><a class="botao principal" href="#oferta-2990">Quero começar agora →</a><a class="botao secundario" href="#bonus">Ver o que vem no pacote</a></div>
+  <p class="confianca">🛡️ Garantia de 14 dias · 🔒 Pagamento seguro · ⚡ Acesso imediato</p>
+</div></section>
+
+<section class="sec"><div class="faixa">
+  <h2>Por que as famílias escolhem a <span>Robótica Infantil</span></h2>
+  <p class="sub">Projetos explicados passo a passo, para a criança montar com as próprias mãos.</p>
+  <div class="grid4">
+    <div class="card"><div class="ic">🎬</div><h3>Passo a passo em vídeo</h3><p>+100 projetos com aulas curtas e fáceis de acompanhar.</p></div>
+    <div class="card"><div class="ic">🔧</div><h3>Materiais simples</h3><p>Papelão, garrafa, tampinha e motorzinho. Sem kits caros.</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>Lógica e criatividade</h3><p>A criança aprende testando, errando e consertando.</p></div>
+    <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Tempo em família</h3><p>Momentos de verdade, longe da tela, construindo juntos.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="faixa">
+  <h2>Veja o que as crianças <span>já construíram</span></h2>
+  <p class="sub">Projetos feitos em casa, com as próprias mãos 👇</p>
+</div><div class="scroller-wrap"><button class="arrow l" onclick="sc('showcase-scroll',-1)" aria-label="Anterior">‹</button><div class="scroller" id="showcase-scroll"><div class="vcard"><div class="video-frame"><video src="midia/video-51615ce0.mp4" controls playsinline preload="none" poster="midia/img-a4be95f8.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-fc911a58.mp4" controls playsinline preload="none" poster="midia/img-c36fa3b2.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-d82e1111.mp4" controls playsinline preload="none" poster="midia/img-a3ab98b9.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-bcd2679a.mp4" controls playsinline preload="none" poster="midia/img-f252cf8a.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-990cebb0.mp4" controls playsinline preload="none" poster="midia/img-d41da6c3.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-9ebb28f8.mp4" controls playsinline preload="none" poster="midia/img-5fe0fb03.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div></div><button class="arrow r" onclick="sc('showcase-scroll',1)" aria-label="Próximo">›</button></div></section>
+
+<section class="sec"><div class="faixa">
+  <h2>Se aí em casa as telas estão ocupando <span>cada vez mais tempo…</span></h2>
+  <div class="dores">
+    <div class="dor"><span>✕</span><p>Você diz que é hora de largar o celular, mas pouco depois ele já está grudado na tela de novo.</p></div>
+    <div class="dor"><span>✕</span><p>Encontrar uma atividade que realmente prenda o interesse da criança parece cada vez mais difícil.</p></div>
+    <div class="dor"><span>✕</span><p>Você queria que ele usasse o tempo livre para criar e descobrir coisas novas, não só para ver vídeos.</p></div>
+    <div class="dor"><span>✕</span><p>Muitas atividades educativas perdem a graça em poucos dias e acabam esquecidas.</p></div>
+  </div>
+  <div class="compara">
+    <div class="cp-col sem"><h3>Sem Robótica Infantil</h3><ul><li>📱 Horas grudado no celular</li><li>😩 “Não tenho nada para fazer…”</li><li>🎮 Só consumir telas</li><li>💸 Kits e atividades caras</li><li>⏰ Poucos momentos juntos</li></ul></div>
+    <div class="cp-col com"><h3>Com Robótica Infantil</h3><ul><li>🤖 Tardes construindo projetos</li><li>💡 Sempre um projeto novo</li><li>🧠 Criar e aprender na prática</li><li>🏠 Materiais simples e baratos</li><li>❤️ Mais tempo em família</li></ul></div>
+  </div>
+  <div class="centro"><a class="botao principal" href="#oferta-2990">Quero meu acesso agora →</a></div>
+</div></section>
+
+<section class="sec alt mapas"><div class="faixa">
+  <span class="etiqueta">Mapas mentais</span>
+  <h2>Cada projeto com um <span>mapa mental</span> fácil de seguir</h2>
+  <p class="sub">Materiais, <strong>moldes de recorte com medidas</strong> e o passo a passo com fotos, tudo numa folha só.</p>
+</div><div class="mm-rows"><div class="mm-row"><div class="mm-track"><div class="mm-card"><img src="mapas/mapa-01.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-02.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-03.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-04.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-05.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-06.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-07.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-08.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-09.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-10.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-11.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-12.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-01.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-02.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-03.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-04.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-05.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-06.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-07.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-08.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-09.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-10.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-11.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-12.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div></div></div><div class="mm-row rev"><div class="mm-track"><div class="mm-card"><img src="mapas/mapa-13.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-14.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-15.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-16.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-17.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-18.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-19.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-20.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-21.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-22.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-23.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card"><img src="mapas/mapa-24.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-13.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-14.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-15.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-16.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-17.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-18.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-19.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-20.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-21.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-22.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-23.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div><div class="mm-card" aria-hidden="true"><img src="mapas/mapa-24.webp" alt="Mapa mental de projeto de robótica" width="360" height="640" decoding="async" loading="lazy"></div></div></div></div></section>
+
+<section class="sec"><div class="faixa">
+  <h2>Como funciona</h2>
+  <p class="sub">Simples, rápido e com acesso imediato.</p>
+  <div class="passos">
+    <div class="card passo"><b>1</b><h3>Escolha um projeto</h3><p>Carrinhos, robôs, guindastes, ventiladores, barcos e muito mais.</p></div>
+    <div class="card passo"><b>2</b><h3>Separe os materiais</h3><p>Papelão, garrafa, tampinha, palito e um motorzinho barato.</p></div>
+    <div class="card passo"><b>3</b><h3>Monte com o vídeo</h3><p>A aula mostra cada etapa e o mapa mental ajuda a criança a seguir.</p></div>
+    <div class="card passo"><b>4</b><h3>Veja funcionar! 🎉</h3><p>O orgulho de ver o próprio robô andando dá vontade de fazer o próximo.</p></div>
+  </div>
+  <div class="chips"><span>🚗 Carrinho com motor</span><span>🚁 Helicóptero de papelão</span><span>🌀 Ventilador turbo</span><span>🛗 Escada rolante</span><span>🖍️ Robô que desenha</span><span>🏗️ Guindaste</span><span>⛵ Barco</span><span>+ muitos outros</span></div>
+</div></section>
+
+<section class="sec alt" id="bonus"><div class="faixa">
+  <span class="etiqueta">🎁 Bônus incluídos</span>
+  <h2>Além dos <span>+100 projetos</span>, você leva</h2>
+  <p class="sub">5 bônus no plano Completo, sem pagar nada a mais.</p>
+  <div class="bonus"><div class="bcard"><img src="midia/img-5c6d014b.webp" alt="Bônus 1" loading="lazy"><span class="tag">Bônus 1</span><h3>Guia da Robótica para Iniciantes</h3><p>Os primeiros passos para quem nunca montou nada.</p></div><div class="bcard"><img src="midia/img-58341777.webp" alt="Bônus 2" loading="lazy"><span class="tag">Bônus 2</span><h3>100 Truques de Mágica Passo a Passo</h3><p>Para encantar a família inteira.</p></div><div class="bcard"><img src="midia/img-7e59fb13.webp" alt="Bônus 3" loading="lazy"><span class="tag">Bônus 3</span><h3>27 Truques com Cartas</h3><p>Fáceis de aprender em casa.</p></div><div class="bcard"><img src="midia/img-f0bb3d87.webp" alt="Bônus 4" loading="lazy"><span class="tag">Bônus 4</span><h3>Piadas Infantis</h3><p>Para rir junto com pais e filhos.</p></div><div class="bcard"><img src="midia/img-8aae7c66.webp" alt="Bônus 5" loading="lazy"><span class="tag">Bônus 5</span><h3>100 Atividades Criativas</h3><p>Diversão e aprendizado em família.</p></div></div>
+</div></section>
+
+<section class="sec"><div class="faixa">
+  <h2>Pais que <span>recuperaram o sorriso</span> dos filhos longe da tela</h2>
+  <p class="sub">Histórias reais de famílias que já constroem em casa.</p>
+</div><div class="scroller-wrap"><button class="arrow l" onclick="sc('tests-scroll',-1)" aria-label="Anterior">‹</button><div class="scroller" id="tests-scroll"><div class="vcard"><div class="video-frame"><video src="midia/video-12e6dc59.mp4" controls playsinline preload="none" poster="midia/img-93ac212d.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-f5954e13.mp4" controls playsinline preload="none" poster="midia/img-fa547040.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-67a78678.mp4" controls playsinline preload="none" poster="midia/img-3ccbe23c.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div><div class="vcard"><div class="video-frame"><video src="midia/video-ba7e1e83.mp4" controls playsinline preload="none" poster="midia/img-9b96d108.webp" width="480" height="854"></video><button class="yt-play-overlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button></div></div></div><button class="arrow r" onclick="sc('tests-scroll',1)" aria-label="Próximo">›</button></div></section>
+
+<section class="sec alt oferta" id="comprar"><div class="faixa">
+  <span class="etiqueta">Escolha seu acesso</span>
+  <h2>Comece hoje por <span>pagamento único</span></h2>
+  <p class="sub">Sem mensalidade. Acesso imediato e vitalício.</p>
+  <div class="planos">
+    <div class="plano destaque" id="oferta-2990">
+      <div class="fita">🔥 Mais escolhido</div>
+      <img class="pl-img" src="midia/img-994bd18f.webp" alt="Robótica Infantil: projetos e bônus" loading="lazy">
+      <h3>Plano Completo</h3>
+      <p class="pl-desc">+100 projetos + 5 bônus</p>
+      <div class="preco">R$29,90</div>
+      <p class="pl-nota">menos de R$0,30 por projeto · pagamento único</p>
+      <ul><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>+100 projetos passo a passo em vídeo</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Criações com motores, papelão e componentes eletrônicos</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mapas mentais de cada projeto</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus 1: Guia da Robótica para Iniciantes</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus 2: 100 Truques de Mágica</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus 3: 27 Truques com Cartas</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus 4: Piadas Infantis</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus 5: 100 Atividades Criativas</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso vitalício e garantia de 14 dias</span></li></ul>
+      <button type="button" class="botao principal largo" id="cta-completo">Quero o Completo →</button>
+      <p class="pl-mini">⚡ Acesso imediato após a compra</p>
+    </div>
+    <div class="plano">
+      <h3>Plano Básico</h3>
+      <p class="pl-desc">Só os projetos</p>
+      <div class="preco pq">R$10,90</div>
+      <p class="pl-nota">pagamento único</p>
+      <ul><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>+100 projetos passo a passo em vídeo</span></li><li><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso vitalício</span></li><li class="no"><span class="x">✕</span><span>Sem os 5 bônus</span></li></ul>
+      <button type="button" class="botao secundario largo" id="cta-basic">Quero só o Básico</button>
     </div>
   </div>
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">Garantir minha oferta →</a></div>
-</section>
+</div></section>
 
+<section class="sec"><div class="faixa">
+  <div class="garantia card"><img src="midia/img-69594c7b.webp" alt="Garantia de 14 dias" loading="lazy"><div><h2>Garantia de 14 dias</h2><p>Você assiste aos vídeos, faz os projetos com seus filhos e, se sentir que não valeu a pena, devolvemos 100% do valor. Sem perguntas.</p><p><strong>O risco é todo nosso.</strong></p></div></div>
+</div></section>
 
-<!-- TESTEMUNHOS -->
-<section class="tests">
-  <div class="wrap">
-    <div class="kicker-c">Histórias reais, famílias reais</div>
-    <h2 class="sec-title">Pais que <span class="rojo">recuperaram o sorriso</span><br>dos filhos longe da tela</h2>
-    <div class="under"></div>
-  </div>
-  <div class="showcase-outer" style="margin-top:22px">
-    <button class="showcase-arrow showcase-arrow-l" onclick="var s=document.getElementById('tests-scroll');var c=s.querySelector('.showcase-card');s.scrollBy({left:-(c.getBoundingClientRect().width+14),behavior:'smooth'})" aria-label="Depoimento anterior">‹</button>
-    <div class="showcase-scroll" id="tests-scroll">
-      <div class="showcase-card">
-        <div class="video-frame">
-          <video src="midia/video-12e6dc59.mp4" controls playsinline preload="none" poster="midia/img-93ac212d.webp" width="480" height="854"></video>
-          <button class="yt-play-overlay" aria-label="Assistir depoimento"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button>
-        </div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame">
-          <video src="midia/video-f5954e13.mp4" controls playsinline preload="none" poster="midia/img-fa547040.webp" width="480" height="854"></video>
-          <button class="yt-play-overlay" aria-label="Assistir depoimento"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button>
-        </div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame">
-          <video src="midia/video-67a78678.mp4" controls playsinline preload="none" poster="midia/img-3ccbe23c.webp" width="480" height="854"></video>
-          <button class="yt-play-overlay" aria-label="Assistir depoimento"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button>
-        </div>
-      </div>
-      <div class="showcase-card">
-        <div class="video-frame">
-          <video src="midia/video-ba7e1e83.mp4" controls playsinline preload="none" poster="midia/img-9b96d108.webp" width="480" height="854"></video>
-          <button class="yt-play-overlay" aria-label="Assistir depoimento"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <button class="showcase-arrow showcase-arrow-r" onclick="var s=document.getElementById('tests-scroll');var c=s.querySelector('.showcase-card');s.scrollBy({left:c.getBoundingClientRect().width+14,behavior:'smooth'})" aria-label="Próximo depoimento">›</button>
-  </div>
-  <div class="wrap">
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">Garantir minha oferta →</a></div>
-  </div>
-</section>
+<section class="sec alt"><div class="faixa estreita">
+  <h2>Perguntas frequentes</h2>
+  <div class="faq"><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">É preciso ter conhecimentos técnicos?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Não. Os vídeos foram pensados para famílias sem nenhuma experiência. Está tudo explicado passo a passo, com palavras simples. Se você sabe apertar o play, já consegue fazer com seu filho.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">Preciso comprar kits caros ou equipamento específico?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Não. A maioria dos projetos usa materiais que você já tem em casa: papelão, garrafas, tampinhas, elásticos e pequenos motores baratos.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">Para que idade é?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Ideal dos 5 aos 12 anos. Os menores fazem junto com o pai ou a mãe; os maiores conseguem se virar quase sozinhos.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">Como recebo o material depois do pagamento?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Na hora. Depois da compra, você recebe por e-mail o acesso a todos os vídeos e bônus. É tudo digital, nada é enviado pelo correio.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">O acesso é vitalício?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Sim. Você assiste quando quiser, quantas vezes quiser, e recebe as atualizações sem pagar nada a mais.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">Posso acessar pelo celular ou computador?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Sim. Funciona no celular, tablet e computador.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">As aulas são longas e chatas?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Pelo contrário: são vídeos curtos e diretos, feitos para prender a atenção das crianças.</div></div><div class="faq-q"><button class="faq-btn" onclick="toggleFaq(this)">E se eu não gostar?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a">Você tem 14 dias de garantia. Se achar que não é para a sua família, devolvemos 100% do valor, sem perguntas.</div></div></div>
+</div></section>
 
-<!-- OFERTA -->
-<section class="oferta" id="comprar">
-  <div class="wrap">
-    <div class="kicker-c" style="color:var(--amarillo)">🎯 Escolha seu acesso</div>
-    <h2 class="sec-title">Comece hoje, por menos que <span class="rojo">um lanche</span></h2>
-    <div class="under"></div>
-    <p class="of-sub">Um kit de robótica pronto custa centenas de reais. Aqui são <strong>+100 projetos</strong> com materiais que você já tem, por um pagamento único.</p>
-    <div class="buybox">
-      <div class="offers-v2">
-        <div class="offer-v2 offer-v2-basic">
-          <div class="ov2-top">
-            <div class="ov2-icon">📦</div>
-            <div>
-              <div class="ov2-eyebrow">Plano Básico</div>
-              <div class="ov2-name">Só os projetos</div>
-            </div>
-          </div>
-          <div class="ov2-price-row">
-            <span class="ov2-price">R$10,90</span>
-            <span class="ov2-price-note">pagamento único</span>
-          </div>
-          <ul class="ov2-feats">
-            <li>• +100 projetos de robótica em vídeo passo a passo</li>
-            <li>• Acesso vitalício</li>
-            <li>• Sem os 5 bônus</li>
-          </ul>
-          <button type="button" class="ov2-btn ov2-btn-basic" id="cta-basic">Quero só o Básico</button>
-        </div>
+<section class="sec"><div class="faixa">
+  <div class="final"><h2>Pronto para trocar o tempo de tela por tempo de criar?</h2><p>+100 projetos + 5 bônus · acesso imediato · garantia de 14 dias</p><a class="botao branco" href="#oferta-2990">Quero meu acesso agora →</a></div>
+</div></section>
 
-        <div class="offer-v2 offer-v2-completo" id="oferta-2990">
-          <div class="ov2-ribbon">🔥 Mais escolhida</div>
-          <img class="ov2-banner" src="midia/img-994bd18f.webp" alt="Robótica Infantil — Cria, Explora, Aprende" loading="lazy">
-          <div class="ov2-price-row ov2-price-row-solo">
-            <span class="ov2-price">R$29,90</span>
-          </div>
-          <p class="ov2-per">Menos de <strong>R$0,30 por projeto</strong> · pagamento único</p>
-          <ul class="ov2-feats ov2-feats-check">
-            <li><span class="ov2-check">✓</span> +100 projetos passo a passo em vídeo</li>
-            <li><span class="ov2-check">✓</span> Criações com motores</li>
-            <li><span class="ov2-check">✓</span> Criações com papelão</li>
-            <li><span class="ov2-check">✓</span> Componentes eletrônicos</li>
-            <li><span class="ov2-check">✓</span> Bônus 1: Guia prático de primeiros passos</li>
-            <li><span class="ov2-check">✓</span> Bônus 2: 100 Truques de Magia</li>
-            <li><span class="ov2-check">✓</span> Bônus 3: 27 Truques com Cartas</li>
-            <li><span class="ov2-check">✓</span> Bônus 4: Piadas Infantis</li>
-            <li><span class="ov2-check">✓</span> Bônus 5: 100 Atividades Criativas</li>
-            <li><span class="ov2-check">✓</span> Acesso vitalício</li>
-            <li><span class="ov2-check">✓</span> Garantia de 14 dias</li>
-          </ul>
-          <button type="button" class="ov2-btn ov2-btn-completo" id="cta-completo">Quero tudo incluído →</button>
-          <p class="ov2-access">⚡ Acesso imediato após a compra</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<footer><div class="faixa">
+  <a class="logo" href="#topo"><span class="lg-ic">🤖</span><span>Robótica<b>Infantil</b></span></a>
+  <p>Projetos passo a passo para crianças curiosas construírem, testarem e aprenderem em casa.</p>
+  <p class="pq">Atendimento: seg. a sex., resposta em até 24h úteis.<br>Conteúdo 100% digital, acesso imediato após a compra, sem envio físico.</p>
+  <p class="pq">© 2026 Robótica Infantil™. Todos os direitos reservados.</p>
+</div></footer>
 
-<hr class="sep">
-
-<!-- GARAN -->
-<section class="garan">
-  <div class="wrap">
-    <div class="garan-box reveal">
-      <img class="seal-img" src="midia/img-69594c7b.webp" alt="Garantia total de 14 dias" loading="lazy">
-      <p>Você assiste aos vídeos, faz os projetos com seus filhos e, se sentir que não valeu a pena, devolvemos 100% do valor. Sem perguntas.</p>
-      <p class="big">O risco é todo nosso. Simples assim.</p>
-    </div>
-  </div>
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">Garantir minha oferta →</a></div>
-</section>
-
-<hr class="sep">
-
-<!-- FAQ -->
-<section class="faq">
-  <div class="wrap">
-    <h2 class="sec-title">Perguntas frequentes</h2>
-    <div class="under" style="margin-bottom:26px"></div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">É preciso ter conhecimentos técnicos?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Absolutamente não. Os vídeos foram pensados para famílias sem qualquer experiência. Está tudo explicado passo a passo, com palavras simples. Se você sabe apertar o "play", já pode fazer isso com o seu filho.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">Preciso comprar kits caros ou equipamento específico?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Não. A maioria dos projetos é feita com materiais que você já tem em casa: papelão, garrafas, tampas, elásticos e pequenos motores baratos. Nenhum kit caro para comprar.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">Para que idade é?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Ideal dos 5 aos 12 anos. Os menores fazem junto com o pai ou a mãe; os mais velhos conseguem se virar quase sozinhos. É um momento de qualidade em família para todas as idades.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">Como recebo o material depois do pagamento?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Na hora. Depois da compra, você recebe por e-mail o acesso imediato a todos os vídeos e bônus. Nenhum produto físico é enviado: é tudo digital.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">O acesso é imediato e vitalício?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Sim. O acesso é imediato e vitalício. Você pode ver os vídeos quando quiser, quantas vezes quiser, e recebe as atualizações futuras sem custo adicional.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">Posso acessar pelo celular ou computador?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Sim. Funciona no celular, tablet e computador. Basta uma conexão com a internet: você assiste aos vídeos onde e quando for mais conveniente para você.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">As aulas são longas e chatas?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Pelo contrário. São vídeos curtos e diretos, pensados para captar a atenção das crianças. Eles aprendem de forma divertida, na prática, sem teoria chata.</div>
-    </div>
-    <div class="faq-q">
-      <button class="faq-btn" onclick="toggleFaq(this)">Há algum risco?<svg class="faq-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
-      <div class="faq-a">Nenhum. Você tem 14 dias de satisfação garantida ou o dinheiro de volta. Se sentir que não é para a sua família, devolvemos 100% do valor. O risco é todo nosso.</div>
-    </div>
-  </div>
-    <div class="sec-cta-wrap"><a class="btn-pill btn-pill-orange" href="#oferta-2990">Garantir minha oferta →</a></div>
-</section>
-
-<hr class="sep">
-
-<!-- CTA-FINAL -->
-<section class="cta-final">
-  <div class="wrap">
-    <p class="kicker-c">🤖 Robótica Infantil™</p>
-    <h2>Pronto para transformar o tempo de tela em tempo para criar?</h2>
-    <a class="btn btn-rojo" href="#oferta-2990">⚡ Quero meu acesso agora →</a>
-    <p class="cta-micro">⚡ Acesso imediato · <span>+100 projetos + 5 bônus</span> · Garantia de 14 dias</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="foot-brand">
-    <div class="fb">🤖 Robótica Infantil™</div>
-    <p class="foot-tag">Projetos passo a passo para crianças curiosas construírem, testarem e aprenderem em casa.</p>
-  </div>
-  <div class="foot-contact">
-    <div class="foot-item">
-      <span class="foot-lbl">Horário de resposta</span>
-      <span class="foot-val">Seg. a Sex. · resposta em até 24h úteis</span>
-    </div>
-  </div>
-  <div class="foot-legal">
-    <p>© 2026 Robótica Infantil™. Todos os direitos reservados.</p>
-    <p>Conteúdo 100% digital — acesso imediato após a compra, sem envio físico.</p>
-  </div>
-</footer>
-
-<style id="tema-amarelo-preto">
-/* Tema amarelo e preto */
-.hero{background:radial-gradient(70% 45% at 50% 18%,rgba(255,212,0,.22),transparent),#0B0B0B!important}
-.hero-sub{color:#e6e6e6!important}.hero-trust,.badges,.cta-micro,footer p,.foot-tag{color:#bdbdbd!important}.badges .dot{background:#FFD400!important}
-footer a{color:#FFD400!important}.foot-lbl{color:#FFD400!important}
-.under{background:var(--amarillo)!important}
-.kicker-c{color:var(--amarillo)!important}
-.sec-title .rojo,.hero h1 .rojo{color:var(--amarillo)!important}
-.prob-x{background:var(--amarillo)!important;color:#0B0B0B!important}
-.feat,.prob-item{background:#1c1c1c!important;color:#f2f2f2!important}.feat span,.prob-txt{color:#f2f2f2!important}
-.garan{background:#0B0B0B!important}.garan-box{background:#FFD400!important;border:none!important}.garan-box p,.garan-box p.big{color:#0B0B0B!important}
-/* faixas amarelas para alternar */
-.como,.oferta{background:#FFD400!important}
-.como .sec-title,.oferta .sec-title,.como .kicker-c,.oferta .kicker-c{color:#0B0B0B!important}
-.como .under,.oferta .under{background:#0B0B0B!important}
-.oferta .sec-title .rojo{color:#0B0B0B!important;background:#fff;padding:0 8px;border-radius:8px}
-.of-sub{color:#0B0B0B!important;opacity:1!important}
-.ct-t{color:#0B0B0B!important}.ct-chips span{background:#0B0B0B!important;color:#FFD400!important;border-color:#0B0B0B!important}
-.passo>b{background:#0B0B0B!important;color:#FFD400!important}
-.offer-v2-completo{box-shadow:0 0 0 3px #0B0B0B,0 18px 40px rgba(0,0,0,.25)!important;border-color:#0B0B0B!important}
-.offer-v2-basic{background:#fff8d6!important;border-color:#0B0B0B55!important}
-.como .btn-pill-orange,.oferta .btn-pill-orange{background:#0B0B0B!important;color:#FFD400!important}
-/* botões amarelos com texto preto */
-.btn-verde,.btn-rojo,.btn-pill-orange,.ov2-btn-completo{background:#FFD400!important;color:#0B0B0B!important;box-shadow:0 6px 0 #b89900!important}
-.sb-btn{background:#FFD400!important;color:#0B0B0B!important;box-shadow:0 4px 0 #b89900!important}
-.sticky-buy{background:#0B0B0B!important;border:2px solid #FFD400}.sb-txt b{color:#FFD400!important}.sb-txt span{color:#ccc!important}
-.hero-price .hp-v{color:#FFD400!important}
-.ov2-ribbon{background:#0B0B0B!important;color:#FFD400!important}
-.sep{background:linear-gradient(90deg,transparent,rgba(255,212,0,.35),transparent)!important}
-footer{border-top:1px solid #2a2a2a!important}
-.mapas .mm-sub strong,.mm-sub strong{color:#FFD400!important}
-footer .fb{color:#FFD400!important}
-.yt-play-blue{background:#FFD400!important;box-shadow:0 0 0 6px rgba(255,212,0,.3)!important}.yt-play-blue svg path{fill:#0B0B0B!important}
-.offer-v2-completo .ov2-price{color:#0B0B0B!important}
-.ov2-per{color:#0B0B0B!important}
-</style>
-<!-- BARRA FIXA -->
 <div class="sticky-buy" id="sticky-buy" aria-hidden="true">
   <div class="sb-txt"><b>+100 projetos + 5 bônus</b><span>acesso imediato · garantia de 14 dias</span></div>
-  <a class="sb-btn" href="#oferta-2990">Quero →</a>
+  <a class="botao principal" href="#oferta-2990">Quero →</a>
 </div>
 
 <!-- UPSELL MODAL -->
@@ -531,58 +314,6 @@ footer .fb{color:#FFD400!important}
     </ul>
     <button type="button" class="btn-pill btn-pill-verde" id="upsell-accept">Sim, quero o Completo por R$18,90 →</button>
     <button type="button" class="upsell-decline" id="upsell-decline">Não, obrigado. Continuar só com o Básico (R$10,90)</button>
-  </div>
-</div>
-
-<!-- CARRELLO INTERNO (MODAL) -->
-<div id="cart-modal" class="cart-modal" hidden="">
-  <div class="cart-overlay" data-close=""></div>
-  <div class="cart-panel">
-    <button class="cart-close" data-close="" aria-label="Fechar">✕</button>
-    <h3 class="cart-h">🛒 O seu pedido</h3>
-    <div class="cart-main">
-      <span class="cart-main-name">Robótica Infantil™ — Guia de Robótica<br><small style="font-weight:500;color:#6b7884">+100 projetos + 5 bônus</small></span>
-      <span class="cart-main-price">R$29,90</span>
-    </div>
-    <p class="cart-sub"><span class="bump-urg">🔥 SÓ HOJE · TUDO COM 80% DE DESCONTO</span><br>Adicione-os agora pelo preço do pacote. <b>Amanhã voltam ao preço total.</b></p>
-    <div class="bumps">
-      <label class="bump" data-bump="1" data-eur="7.99">
-        <input type="checkbox" class="bump-ck">
-        
-        <span class="bump-check" aria-hidden="true"></span>
-        <span class="bump-body">
-          <span class="bump-name">COMECE JÁ HOJE — O que é preciso e o que já tem em casa</span>
-          <span class="bump-desc">O pacote fica parado porque falta uma peça e você adia para o fim de semana. Aqui está o que é preciso para cada um dos 100 e o que substituir de graça.</span>
-        </span>
-        <span class="bump-price"><span class="bump-tachado">R$39,99</span>+ R$7,99</span>
-      </label>
-      <label class="bump" data-bump="2" data-eur="9.99">
-        <input type="checkbox" class="bump-ck">
-        
-        <span class="bump-check" aria-hidden="true"></span>
-        <span class="bump-body">
-          <span class="bump-name">QUANDO ELE ENCALHA — O que lhe dizer para não desistir</span>
-          <span class="bump-desc">Ele encalha, olha para você, e você não sabe o que dizer. É aí que ele desiste. As frases exatas para o desencalhar + os projetos por idade.</span>
-        </span>
-        <span class="bump-price"><span class="bump-tachado">R$49,99</span>+ R$9,99</span>
-      </label>
-      <label class="bump" data-bump="3" data-eur="11.99">
-        <input type="checkbox" class="bump-ck">
-        
-        <span class="bump-check" aria-hidden="true"></span>
-        <span class="bump-body">
-          <span class="bump-name">QUANDO ACABAM OS 100 — Nível 2: motores e primeiro código</span>
-          <span class="bump-desc">Depois dos 100, volta o "e agora?". Motores, circuitos e o primeiro código em blocos.</span>
-        </span>
-        <span class="bump-price"><span class="bump-tachado">R$59,99</span>+ R$11,99</span>
-      </label>
-    </div>
-    <div class="cart-total-row">
-      <span class="cart-total-lbl">Total:</span>
-      <span class="cart-total js-cart-total">R$29,90</span>
-    </div>
-    <a href="https://appdigitalhub.com.br/c/8C81EAF8" class="btn btn-verde" id="cart-checkout">Ir para o pagamento →</a>
-    <p class="cart-secure">🔒 Pagamento seguro · 🛡️ Garantia de 14 dias · 📧 Acesso imediato</p>
   </div>
 </div>
 
@@ -676,6 +407,7 @@ window.toggleFaq=typeof toggleFaq==="function"?toggleFaq:window.toggleFaq;
 });
 </script>
 <script>
+function sc(id,dir){var s=document.getElementById(id);var c=s.querySelector('.vcard');s.scrollBy({left:dir*(c.getBoundingClientRect().width+14),behavior:'smooth'});}
 (function(){var sb=document.getElementById('sticky-buy'),hero=document.querySelector('.hero-cta'),of=document.getElementById('comprar');if(!sb||!hero||!('IntersectionObserver' in window))return;
 var heroOut=false,ofIn=false;function u(){var s=heroOut&&!ofIn;sb.classList.toggle('show',s);sb.setAttribute('aria-hidden',s?'false':'true');}
 new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;u();}).observe(hero);
